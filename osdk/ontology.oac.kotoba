@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mic
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mictelecombroadcastingcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-mic")
+  (:iri-base "https://itonami.cloud/ns/mic-telecom-broadcasting-compliance#")
+
+  (class :mic-telecom-broadcasting-compliance/TelecomLicenseApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:mic-telecom-broadcasting-compliance/DomainGovernedArtifact])
+    (:primary-key :mic-telecom-broadcasting-compliance/entityId)
+    (:required [:mic-telecom-broadcasting-compliance/entityId :mic-telecom-broadcasting-compliance/applicationId :mic-telecom-broadcasting-compliance/applicantLegalName :mic-telecom-broadcasting-compliance/licenseCategory :mic-telecom-broadcasting-compliance/submissionDate :mic-telecom-broadcasting-compliance/reviewStatus :mic-telecom-broadcasting-compliance/isPubliclyAccessible])
+    (:invariant "A TelecomLicenseGovernor must never approve an application whose associated ComplianceObligations include any unfulfilled obligation with se")
+    (:meaning "Autonomous governance agent that monitors telecom license status and enforces MIC regulatory obligations"))
+
+  (class :mic-telecom-broadcasting-compliance/BroadcastingLicenseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mic-telecom-broadcasting-compliance/DomainGovernedArtifact])
+    (:primary-key :mic-telecom-broadcasting-compliance/entityId)
+    (:required [:mic-telecom-broadcasting-compliance/entityId :mic-telecom-broadcasting-compliance/licenseRecordId :mic-telecom-broadcasting-compliance/licenseHolderName :mic-telecom-broadcasting-compliance/broadcastCategory :mic-telecom-broadcasting-compliance/issuanceDate :mic-telecom-broadcasting-compliance/expiryDate :mic-telecom-broadcasting-compliance/complianceScore])
+    (:invariant "No AuditLedgerEntry may be modified or deleted after creation; each entry's evidenceHash must be cryptographically verifiable against its li")
+    (:meaning "Invariant enforcer ensuring the audit ledger remains append-only and tamper-evident"))
+
+  (class :mic-telecom-broadcasting-compliance/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:mic-telecom-broadcasting-compliance/DomainGovernedArtifact])
+    (:primary-key :mic-telecom-broadcasting-compliance/entityId)
+    (:required [:mic-telecom-broadcasting-compliance/entityId :mic-telecom-broadcasting-compliance/obligationId :mic-telecom-broadcasting-compliance/regulatoryBasis :mic-telecom-broadcasting-compliance/obligationDescription :mic-telecom-broadcasting-compliance/deadline :mic-telecom-broadcasting-compliance/isFulfilled :mic-telecom-broadcasting-compliance/severityLevel])
+    (:invariant "A BroadcastingLicenseRecord must have at least one active ComplianceObligation linked to it at all times while isActive is true.")
+    (:meaning "Manages the full lifecycle of broadcasting licenses from issuance through renewal to expiry"))
+
+  (class :mic-telecom-broadcasting-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mic-telecom-broadcasting-compliance/DomainGovernedArtifact])
+    (:primary-key :mic-telecom-broadcasting-compliance/entityId)
+    (:required [:mic-telecom-broadcasting-compliance/entityId :mic-telecom-broadcasting-compliance/ledgerEntryId :mic-telecom-broadcasting-compliance/eventTimestamp :mic-telecom-broadcasting-compliance/findingSummary :mic-telecom-broadcasting-compliance/auditorIdentifier :mic-telecom-broadcasting-compliance/evidenceHash :mic-telecom-broadcasting-compliance/isTamperEvident])
+    (:invariant "Every PublicSectorContract with contractValue > 0 must have isPubliclyDisclosed set to true within 30 days of effectiveDate.")
+    (:meaning "Ensures public-sector contracts meet MIC transparency and disclosure requirements"))
+
+  (class :mic-telecom-broadcasting-compliance/PublicSectorContract
+    (:extends [:kotoba/Resource])
+    (:implements [:mic-telecom-broadcasting-compliance/DomainGovernedArtifact])
+    (:primary-key :mic-telecom-broadcasting-compliance/entityId)
+    (:required [:mic-telecom-broadcasting-compliance/entityId :mic-telecom-broadcasting-compliance/contractId :mic-telecom-broadcasting-compliance/awardingAgency :mic-telecom-broadcasting-compliance/contractValue :mic-telecom-broadcasting-compliance/effectiveDate :mic-telecom-broadcasting-compliance/terminationDate :mic-telecom-broadcasting-compliance/isPubliclyDisclosed])
+    (:invariant "At most one RegulatoryFramework with isActive=true may exist for a given frameworkName at any point in time.")
+    (:meaning "Tracks versioning and effective dates of regulatory frameworks to prevent stale-rule application"))
+
+  (class :mic-telecom-broadcasting-compliance/RegulatoryFramework
+    (:extends [:kotoba/Resource])
+    (:implements [:mic-telecom-broadcasting-compliance/DomainGovernedArtifact])
+    (:primary-key :mic-telecom-broadcasting-compliance/entityId)
+    (:required [:mic-telecom-broadcasting-compliance/entityId :mic-telecom-broadcasting-compliance/frameworkId :mic-telecom-broadcasting-compliance/frameworkName :mic-telecom-broadcasting-compliance/issuingAuthority :mic-telecom-broadcasting-compliance/effectiveDate :mic-telecom-broadcasting-compliance/revisionCount :mic-telecom-broadcasting-compliance/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A versioned regulatory framework (statute, rule, or guideline) governing telecom or broadcasting compliance in Japan."))
+
+  (relation :mic-telecom-broadcasting-compliance/applicationCarriesObligation
+    (:from :mic-telecom-broadcasting-compliance/TelecomLicenseApplication)
+    (:to :mic-telecom-broadcasting-compliance/ComplianceObligation)
+    (:foreign-key :mic-telecom-broadcasting-compliance/entityId))
+
+  (relation :mic-telecom-broadcasting-compliance/broadcastingLicenseTriggersObligation
+    (:from :mic-telecom-broadcasting-compliance/BroadcastingLicenseRecord)
+    (:to :mic-telecom-broadcasting-compliance/ComplianceObligation)
+    (:foreign-key :mic-telecom-broadcasting-compliance/entityId))
+
+  (relation :mic-telecom-broadcasting-compliance/publicContractRequiresLicense
+    (:from :mic-telecom-broadcasting-compliance/PublicSectorContract)
+    (:to :mic-telecom-broadcasting-compliance/TelecomLicenseApplication)
+    (:foreign-key :mic-telecom-broadcasting-compliance/entityId))
+
+  (relation :mic-telecom-broadcasting-compliance/auditEntryVerifiesObligation
+    (:from :mic-telecom-broadcasting-compliance/AuditLedgerEntry)
+    (:to :mic-telecom-broadcasting-compliance/ComplianceObligation)
+    (:foreign-key :mic-telecom-broadcasting-compliance/entityId))
+
+  (relation :mic-telecom-broadcasting-compliance/frameworkGovernsObligation
+    (:from :mic-telecom-broadcasting-compliance/RegulatoryFramework)
+    (:to :mic-telecom-broadcasting-compliance/ComplianceObligation)
+    (:foreign-key :mic-telecom-broadcasting-compliance/entityId))
+
+  (action :mic-telecom-broadcasting-compliance/file-telecom-license-application
+    (:target :mic-telecom-broadcasting-compliance/TelecomLicenseApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new telecom license application record and initiates the MIC review workflow."))
+
+  (action :mic-telecom-broadcasting-compliance/fulfill-compliance-obligation
+    (:target :mic-telecom-broadcasting-compliance/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance obligation as fulfilled and appends a verification entry to the audit ledger."))
+
+  (action :mic-telecom-broadcasting-compliance/record-audit-finding
+    (:target :mic-telecom-broadcasting-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new tamper-evident audit ledger entry documenting a compliance verification event."))
+
+  (action :mic-telecom-broadcasting-compliance/register-public-sector-contract
+    (:target :mic-telecom-broadcasting-compliance/PublicSectorContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new MIC-governed public-sector contract and links it to required license applications."))
+
+  (action :mic-telecom-broadcasting-compliance/update-regulatory-framework-version
+    (:target :mic-telecom-broadcasting-compliance/RegulatoryFramework)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Incorporates a new revision into an existing regulatory framework and propagates affected obligations."))
+
+)

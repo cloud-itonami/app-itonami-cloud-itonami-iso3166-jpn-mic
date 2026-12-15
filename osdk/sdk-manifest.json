@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166JpnMic",
+  "ontologySha256": "8e1e30ababe9d621f2b19ef29739983222344897a8e5268edb1dbabb7b1bb961",
+  "ontologyMetadataSha256": "72261a7e235ebf8d1b6ccf5c41afa7a6777347be909b0fdee88f4c6ce97ff570",
+  "sdkTreeSha256": "1869757baecd999c9bc2fc9378a2ae553a0828411fae0670440bc77de77a2b07",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3a4b9f2842f58305d68dbae44d342be9422cf87d46d7bf0cf844b77f3857329a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "33dee4526f9e44883a26cabc91bc9d46aec5420599897828b943bd08b76502cf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "63d348a42f40e7a58c1bd0a87f5a36c2cf3cb92568408a4a74a6351475eb5d71"
+    },
+    {
+      "path": "sdk/ontology/actions/fileTelecomLicenseApplication.ts",
+      "sha256": "71813320a48b59dbf4fa949f5c9156c2f5ce915f666ea38e8e2660853713bcba"
+    },
+    {
+      "path": "sdk/ontology/actions/fulfillComplianceObligation.ts",
+      "sha256": "484eb26019439aaebbc5f3ca07ece5d1eb92f2517171f67ebf472d99f2742c36"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditFinding.ts",
+      "sha256": "ae0ab900fd4081581daaaa73c7f15bbf662403924bda35cb55c27e4833b07f3e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPublicSectorContract.ts",
+      "sha256": "49f690469edc3549e56cf795b6da1c456e65f911102e3bb97312b4461313c5cc"
+    },
+    {
+      "path": "sdk/ontology/actions/updateRegulatoryFrameworkVersion.ts",
+      "sha256": "489a9dbadbb3b6ceec6c2d7827f42b37312ba38a68ce1df05b2f6102d190b072"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d3c5c7d4f47ee94cb7d0bf412967ff372f72dc978b454f7a1c0ae531b20609c1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b3d6890171f648e66c19e4fbee4801f512707bf9f15b983da2c931ee7c142b9b"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "0c38783471d5c6876d4a031160fc2c4a39b33c1a03fd9a3b8243be3fa6eb0dbe"
+    },
+    {
+      "path": "sdk/ontology/objects/BroadcastingLicenseRecord.ts",
+      "sha256": "e06aec0b6270ecb4b3eaa2727c721bb244ff5aa4613ea714c8b62007be5e6809"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceObligation.ts",
+      "sha256": "673c4afa9fdcf5a046f2c7314ec9ad65586d13261cf4b16ec30f7eae67238611"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicSectorContract.ts",
+      "sha256": "5605e8e0a5b056dc6d831c1fa68b42170e659f3c84140cb1b5193cdb779ba727"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryFramework.ts",
+      "sha256": "b2b141f84cb984a228f72709d8a1b6549d215edd3957bda193ea047855fa134b"
+    },
+    {
+      "path": "sdk/ontology/objects/TelecomLicenseApplication.ts",
+      "sha256": "453126c0b0a08f1d28d75fefe6091cb037d29d4c1cbfb5c562ff1edb9fc0eb0c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
