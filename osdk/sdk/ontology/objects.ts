@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { BroadcastingLicenseRecord } from './objects/BroadcastingLicenseRecord.js';
-export { ComplianceObligation } from './objects/ComplianceObligation.js';
-export { PublicSectorContract } from './objects/PublicSectorContract.js';
-export { RegulatoryFramework } from './objects/RegulatoryFramework.js';
-export { TelecomLicenseApplication } from './objects/TelecomLicenseApplication.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166JpnMicConceptNode } from './objects/Iso3166JpnMicConceptNode.js';
+export { Iso3166JpnMicCrosswalkEdge } from './objects/Iso3166JpnMicCrosswalkEdge.js';
+export { Iso3166JpnMicReceipt } from './objects/Iso3166JpnMicReceipt.js';
+export { Iso3166JpnMicSchemeEntry } from './objects/Iso3166JpnMicSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

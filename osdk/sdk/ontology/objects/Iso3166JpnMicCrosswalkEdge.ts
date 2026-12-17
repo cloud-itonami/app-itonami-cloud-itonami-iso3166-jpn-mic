@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TelecomLicenseApplication } from './TelecomLicenseApplication.js';
+import type { Iso3166JpnMicConceptNode } from './Iso3166JpnMicConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PublicSectorContract {
+export namespace Iso3166JpnMicCrosswalkEdge {
   export type PropertyKeys =
-    | 'awardingAgency'
-    | 'contractId'
-    | 'contractValue'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPubliclyDisclosed'
-    | 'terminationDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly requiredApplications: TelecomLicenseApplication.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166JpnMicConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AwardingAgency'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly awardingAgency: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContractId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly contractId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContractValue'
-     */
-    readonly contractValue: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,21 +58,15 @@ export namespace PublicSectorContract {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -93,15 +82,33 @@ export namespace PublicSectorContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsPubliclyDisclosed'
+     *   display name: 'MappingRelation'
      */
-    readonly isPubliclyDisclosed: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TerminationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly terminationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace PublicSectorContract {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PublicSectorContract, PublicSectorContract.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMicCrosswalkEdge, Iso3166JpnMicCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PublicSectorContract.Props = keyof PublicSectorContract.Props,
-  > = $Osdk.Instance<PublicSectorContract, OPTIONS, K>;
+    K extends keyof Iso3166JpnMicCrosswalkEdge.Props = keyof Iso3166JpnMicCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166JpnMicCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PublicSectorContract.Props = keyof PublicSectorContract.Props,
+    K extends keyof Iso3166JpnMicCrosswalkEdge.Props = keyof Iso3166JpnMicCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PublicSectorContract extends $ObjectTypeDefinition {
+export interface Iso3166JpnMicCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PublicSectorContract';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166JpnMicCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PublicSectorContract.ObjectSet;
-    props: PublicSectorContract.Props;
-    linksType: PublicSectorContract.Links;
-    strictProps: PublicSectorContract.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PublicSectorContract';
-    description: 'A government contract awarded to an operator for telecom, network, or broadcasting services under MIC governance.';
-    displayName: 'Public-Sector Contract';
+    objectSet: Iso3166JpnMicCrosswalkEdge.ObjectSet;
+    props: Iso3166JpnMicCrosswalkEdge.Props;
+    linksType: Iso3166JpnMicCrosswalkEdge.Links;
+    strictProps: Iso3166JpnMicCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166JpnMicCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-JPN-MIC concepts to external registries.';
+    displayName: 'ISO3166-JPN-MIC Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,30 @@ export interface PublicSectorContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requiredApplications: $ObjectMetadata.Link<TelecomLicenseApplication, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166JpnMicConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AwardingAgency'
+       *   display name: 'CanonicalTargetId'
        */
-      awardingAgency: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContractId'
+       *   display name: 'ConceptNodeId'
        */
-      contractId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContractValue'
-       */
-      contractValue: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,21 +193,15 @@ export interface PublicSectorContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +217,33 @@ export interface PublicSectorContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPubliclyDisclosed'
+       *   display name: 'MappingRelation'
        */
-      isPubliclyDisclosed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TerminationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      terminationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface PublicSectorContract extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PublicSectorContract';
+    rid: 'ri.Iso3166JpnMicCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PublicSectorContract = {
+export const Iso3166JpnMicCrosswalkEdge = {
   type: 'object',
-  apiName: 'PublicSectorContract',
+  apiName: 'Iso3166JpnMicCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PublicSectorContract',
+    rid: 'ri.Iso3166JpnMicCrosswalkEdge',
   },
-} satisfies PublicSectorContract & { internalDoNotUseMetadata: { rid: string } } as PublicSectorContract;
+} satisfies Iso3166JpnMicCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMicCrosswalkEdge;

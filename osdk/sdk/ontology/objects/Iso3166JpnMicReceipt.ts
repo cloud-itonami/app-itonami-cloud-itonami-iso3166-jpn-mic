@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
-import type { PublicSectorContract } from './PublicSectorContract.js';
+import type { Iso3166JpnMicSchemeEntry } from './Iso3166JpnMicSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TelecomLicenseApplication {
+export namespace Iso3166JpnMicReceipt {
   export type PropertyKeys =
-    | 'applicantLegalName'
-    | 'applicationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPubliclyAccessible'
-    | 'licenseCategory'
-    | 'reviewStatus'
-    | 'submissionDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly contract: $SingleLinkAccessor<PublicSectorContract>;
-    readonly obligations: ComplianceObligation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166JpnMicSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicantLegalName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicantLegalName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApplicationId'
-     */
-    readonly applicationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +58,6 @@ export namespace TelecomLicenseApplication {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,27 +70,39 @@ export namespace TelecomLicenseApplication {
     /**
      *   property status: active
      *
-     *   display name: 'IsPubliclyAccessible'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPubliclyAccessible: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseCategory'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseCategory: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionDate'
+     *   display name: 'RootCid'
      */
-    readonly submissionDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace TelecomLicenseApplication {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TelecomLicenseApplication, TelecomLicenseApplication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMicReceipt, Iso3166JpnMicReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TelecomLicenseApplication.Props = keyof TelecomLicenseApplication.Props,
-  > = $Osdk.Instance<TelecomLicenseApplication, OPTIONS, K>;
+    K extends keyof Iso3166JpnMicReceipt.Props = keyof Iso3166JpnMicReceipt.Props,
+  > = $Osdk.Instance<Iso3166JpnMicReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TelecomLicenseApplication.Props = keyof TelecomLicenseApplication.Props,
+    K extends keyof Iso3166JpnMicReceipt.Props = keyof Iso3166JpnMicReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TelecomLicenseApplication extends $ObjectTypeDefinition {
+export interface Iso3166JpnMicReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TelecomLicenseApplication';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166JpnMicReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TelecomLicenseApplication.ObjectSet;
-    props: TelecomLicenseApplication.Props;
-    linksType: TelecomLicenseApplication.Links;
-    strictProps: TelecomLicenseApplication.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TelecomLicenseApplication';
-    description: 'A formal application filed with MIC for a telecommunications carrier license under the Telecommunications Business Act.';
-    displayName: 'Telecom License Application';
+    objectSet: Iso3166JpnMicReceipt.ObjectSet;
+    props: Iso3166JpnMicReceipt.Props;
+    linksType: Iso3166JpnMicReceipt.Links;
+    strictProps: Iso3166JpnMicReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166JpnMicReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-JPN-MIC.';
+    displayName: 'ISO3166-JPN-MIC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,24 @@ export interface TelecomLicenseApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contract: $ObjectMetadata.Link<PublicSectorContract, false>;
-      obligations: $ObjectMetadata.Link<ComplianceObligation, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166JpnMicSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicantLegalName'
+       *   display name: 'CanonicalTargetId'
        */
-      applicantLegalName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApplicationId'
-       */
-      applicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface TelecomLicenseApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,27 +205,39 @@ export interface TelecomLicenseApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPubliclyAccessible'
+       *   display name: 'OntologyVerificationState'
        */
-      isPubliclyAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseCategory'
+       *   display name: 'ReceiptId'
        */
-      licenseCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionDate'
+       *   display name: 'RootCid'
        */
-      submissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface TelecomLicenseApplication extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TelecomLicenseApplication';
+    rid: 'ri.Iso3166JpnMicReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TelecomLicenseApplication = {
+export const Iso3166JpnMicReceipt = {
   type: 'object',
-  apiName: 'TelecomLicenseApplication',
+  apiName: 'Iso3166JpnMicReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TelecomLicenseApplication',
+    rid: 'ri.Iso3166JpnMicReceipt',
   },
-} satisfies TelecomLicenseApplication & { internalDoNotUseMetadata: { rid: string } } as TelecomLicenseApplication;
+} satisfies Iso3166JpnMicReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMicReceipt;
